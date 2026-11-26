@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene id="principale" physics="gravity: -9.8" shadow="type: pcfsoft">
+        <a-assets>
+            <a-asset-item id="manche" src="assets/merlon_inverse_002.obj"></a-asset-item>
+        </a-assets>
+        <a-sky color="lightblue"></a-sky>
+        <a-plane id="sol" position="0 0 0" height="500" width="500" rotation="-90 0 0" repeat="512 512" material="src:assets/planks-photo-lg.jpeg" static-body></a-plane>
+        <!-- walls -->
+        <a-box position="-1.1 5 -10" depth="0.3" height="10" width="8" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <a-box position="5.05 1 -10" depth="0.3" height="2.5" width="4.3" repeat="1 1" material="src: assets/planks-photo-lg.jpeg"></a-box>
+        <a-box position="5.05 5.02364 -10" depth="0.3" height="1.1" width="4.3" repeat="1 1" material="src: assets/planks-photo-lg.jpeg"></a-box>
+        <a-box position="11.2 5 -10" depth="0.3" height="10" width="8" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <a-box position="-5 5 -2.5" depth="0.3" height="10" width="15" rotation="0 90 0" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <a-box position="15 5 -2.5" depth="0.3" height="10" width="15" rotation="0 90 0" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <a-box position="5 5 5" depth="0.3" height="10" width="20" rotation="" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <a-box material="metalness:0.4; color: grey; transparent: true; opacity: 0.6" depth="0.1" height="2.3" width="4.4" position="5 3.3 -10" ></a-box>
+        <a-box position="5 7.5 -2.5" depth="0.3" height="15.5" width="20" rotation="75 0 0" repeat="1 1" material="src: assets/planks-photo-lg.jpeg; transparent : false"></a-box>
+        <!-- walls -->
+        <!-- beams -->
+        <a-box material="src: assets/rough_wood_diff_4k.jpg" height="20" repeat="1 20" rotation="90 90 0" geometry="" position="4.95237 7.60374 -0.72356"></a-box>
+        <a-box material="src: assets/rough_wood_diff_4k.jpg" height="20" repeat="1 20" rotation="90 90 180" geometry="" position="4.952 8.32882 2.6"></a-box>
+        <a-box material="src: assets/rough_wood_diff_4k.jpg" height="20" repeat="1 20" rotation="90 90 180" geometry="" position="4.95237 6.63046 -4.1"></a-box>
+        <a-box material="src: assets/rough_wood_diff_4k.jpg" height="20" repeat="1 20" rotation="90 90 0" geometry="" position="4.952 5.9 -7.14549"></a-box>
+        <!-- beams -->
+        <a-entity gltf-model="assets/oak_table.glb" scale="0.018 0.018 0.018" position="5 0 -8.5"></a-entity>
+        <a-entity gltf-model="assets/coffee_table.glb" scale="0.025 0.02 0.025" position="4 0 0"></a-entity>
+        <a-entity obj-model="obj:#manche" scale="1 1 10" position="5 1.8 -8"></a-entity>
+        <a-plane material="src:assets/dessins_merlons/merlon_personnalise.png" height="0.39" width="0.5" rotation="270 -32 0" position="4.6 1.35 -8.1"></a-plane>
+        <a-plane material="src:assets/dessins_merlons/merlon_vague.png" height="0.39" width="0.5" rotation="270 17 0" position="5.4 1.35 -8.4"></a-plane>
+        <a-plane material="" id="tampon" height="0.39" width="0.5" rotation="270 0 0" position="5 1.35 -7.7"></a-plane>
+        <a-camera position="5 1.7 -7.2" wasd-controls="enabled:true">
+            <a-cursor position="0 0 0" color="grey"></a-cursor>
+        </a-camera>
+    </a-scene>
+    <script src="script.js" type="module"></script>
+</body>
+</html>
