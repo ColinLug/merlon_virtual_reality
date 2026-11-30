@@ -36,16 +36,29 @@ for(let i=0; i<LONGUEUR; i++){
         new_img.setAttribute("width", w_cell)
         new_img.setAttribute("height", w_cell)
         new_img.addEventListener("click",()=>{
-            animationTampon(new_img, () => {
-                new_img.setAttribute("material","src:assets/dessins_merlons/merlon_personnalise.png")    
-            })
-            console.log(new_img.getAttribute("position"))
+            if(encre){
+                animationTampon(new_img, () => {
+                    new_img.setAttribute("material","src:assets/dessins_merlons/merlon_personnalise.png")
+                    document.getElementById("encre").setAttribute("animation","property: components.material.material.color; type: color; to: #ae28d7; dur: 2500; dir: alternate; loop: true")
+                    document.getElementById("encre").removeAttribute("color")
+                    encre = false
+                })
+                console.log(new_img.getAttribute("position"))
+            }
         })
         new_img.setAttribute("position", `${-w_papier / 2 + w_cell / 2 + i * w_cell} ${-h_papier / 2 + h_cell / 2 + j * h_cell-0.03} 0.02`)
         new_img.setAttribute("material","src:assets/dessins_merlons/merlon_vide.png")
         papier.appendChild(new_img)
     }
 }
+
+document.getElementById("encrier").addEventListener("click", ()=>{
+    animationTampon(document.getElementById("encrier"), ()=>{
+        encre=true
+        document.getElementById("encre").removeAttribute("animation")
+        document.getElementById("encre").setAttribute("color", "green")
+    })
+})
 
 function animationTampon(cible, aLImpact){
     if(enCours) return
