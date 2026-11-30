@@ -39,7 +39,7 @@ for(let i=0; i<LONGUEUR; i++){
             if(encre){
                 animationTampon(new_img, () => {
                     new_img.setAttribute("material","src:assets/dessins_merlons/merlon_personnalise.png")
-                    document.getElementById("encre").setAttribute("animation","property: components.material.material.color; type: color; to: #ae28d7; dur: 2500; dir: alternate; loop: true")
+                    document.getElementById("encre").setAttribute("animation","property: components.material.material.color; type: color; to: rgba(174, 40, 215, 0.8); dur: 2500; dir: alternate; loop: true")
                     document.getElementById("encre").removeAttribute("color")
                     encre = false
                 })
@@ -56,7 +56,7 @@ document.getElementById("encrier").addEventListener("click", ()=>{
     animationTampon(document.getElementById("encrier"), ()=>{
         encre=true
         document.getElementById("encre").removeAttribute("animation")
-        document.getElementById("encre").setAttribute("color", "green")
+        document.getElementById("encre").setAttribute("color", "rgba(70, 50, 93, 0.8)")
     })
 })
 
