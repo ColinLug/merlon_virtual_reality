@@ -39,6 +39,7 @@ for(let i=0; i<LONGUEUR; i++){
             if(encre){
                 animationTampon(new_img, () => {
                     new_img.setAttribute("material","src:assets/dessins_merlons/merlon_personnalise.png")
+                    new_img.setAttribute("sound", "src:url(sounds/freesound_community-traditional-stamp-44189.mp3); autoplay:true; volume:2")
                     document.getElementById("encre").setAttribute("animation","property: components.material.material.color; type: color; to: rgba(174, 40, 215, 0.8); dur: 2500; dir: alternate; loop: true")
                     document.getElementById("encre").removeAttribute("color")
                     encre = false
@@ -55,6 +56,8 @@ for(let i=0; i<LONGUEUR; i++){
 document.getElementById("encrier").addEventListener("click", ()=>{
     animationTampon(document.getElementById("encrier"), ()=>{
         encre=true
+        document.getElementById("encre").setAttribute("sound", "src:url(sounds/freesound_community-paint-1-35893.mp3); autoplay:true; volume:1")
+        document.getElementById("encre").removeAttribute("sound")
         document.getElementById("encre").removeAttribute("animation")
         document.getElementById("encre").setAttribute("color", "rgba(70, 50, 93, 0.8)")
     })
